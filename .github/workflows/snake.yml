@@ -24,8 +24,13 @@ jobs:
       # o en 0 durante un día entero.
       # Va antes de la viborita: snk corre en Docker como root y, si crea dist/
       # primero, este paso (que corre como runner) no puede escribir ahí.
+      # El GITHUB_TOKEN del workflow no ve las contribuciones en repos privados:
+      # un día con commits solo en privados cuenta 0 y corta la racha, aunque el
+      # calendario del perfil lo muestre verde. STREAK_TOKEN es un token personal
+      # (classic, scope read:user) que sí las ve. Sin ese secreto usa el del workflow.
       - uses: DenverCoder1/github-readme-streak-stats@v1
         with:
+          token: ${{ secrets.STREAK_TOKEN || github.token }}
           options: user=${{ github.repository_owner }}&theme=tokyonight&hide_border=true&timezone=America/Argentina/Buenos_Aires
           path: dist/github-streak.svg
 
